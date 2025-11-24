@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <meta name="theme-color" content="#f7f9fb">
+</head>
+<body>
+<main class="page">
+    <section class="search-area">
+        <h1 class="title">Xem Thời Tiết</h1>
+        <form action="/search" method="get" class="search-form">
+            <input name="city" id="search-input" class="search-input" type="text" placeholder="Nhập tên thành phố, địa chỉ" required>
+            <button class="search-btn" type="submit">Tìm</button>
+        </form>
+        <div style="margin-top:12px;display:flex;gap:12px;justify-content:center;align-items:center">
+            <button id="btn-use-loc" class="search-btn" type="button">Dùng vị trí hiện tại</button>
+            <button id="btn-history" class="back-btn" type="button">Lịch sử</button>
+            <button id="btn-map" class="back-btn" type="button">Bản đồ</button>
+        </div>
+    </section>
+
+    <section class="result-area">
+        <h3 style="text-align:center;margin-bottom:12px;color:var(--muted);font-weight:600">Thành phố nổi bật</h3>
+        <div id="city-list" class="city-list"></div>
+    </section>
+
+    <section class="result-area">
+        <div id="results">
+            <div th:if="${error}" class="card error"><span th:text="${error}"></span></div>
+
+            <div th:if="${weather}" class="card">
+                <h2 class="city" th:text="${weather.city}">City</h2>
+                <div class="row">
+                    <div class="col">
+                        <div class="big">Nhiệt độ</div>
+                        <div class="value" th:text="${weather.temperature} + ' °C'">-- °C</div>
+                    </div>
+                    <div class="col">
+                        <div class="big">Mô tả</div>
+                        <div class="value" th:text="${weather.description}">Clear sky</div>
+                    </div>
+                </div>
+
+                <div class="grid">
+                    <div class="item"><span class="label">Độ ẩm:</span> <span th:text="${weather.humidity} + ' %'"></span></div>
+                    <div class="item"><span class="label">Gió:</span> <span th:text="${weather.windSpeed} + ' m/s'"></span></div>
+                    <div class="item"><span class="label">Áp suất:</span> <span th:text="${weather.pressure} + ' hPa'"></span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script src="/js/app.js"></script>
+</main>
+</body>
+</html>

@@ -1,0 +1,10 @@
+com\example\weatherapp\service\HistoryService.class
+com\example\weatherapp\repository\SearchHistoryRepository.class
+com\example\weatherapp\service\WeatherService.class
+com\example\weatherapp\controller\MapController.class
+com\example\weatherapp\model\WeatherInfo.class
+com\example\weatherapp\controller\HistoryController.class
+com\example\weatherapp\controller\WeatherRestController.class
+com\example\weatherapp\model\SearchHistory.class
+com\example\weatherapp\controller\WeatherController.class
+com\example\weatherapp\WeatherAppApplication.class

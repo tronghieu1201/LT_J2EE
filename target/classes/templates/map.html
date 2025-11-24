@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather Map</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        .map-wrap{width:100%;display:flex;justify-content:center}
+        #map { height:72vh; width:80%; min-width:320px; border-radius:12px; box-shadow:0 10px 30px rgba(15,23,42,0.08); }
+        .map-controls { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin:12px 0 }
+        .layer-btn{background:#f1f5f9;border:1px solid rgba(15,23,42,0.06);padding:8px 12px;border-radius:999px;cursor:pointer;font-weight:600;color:var(--text)}
+        .layer-btn.active{background:linear-gradient(90deg,#e6f0ff,#d6e8ff);color:#0047b3}
+        .overlay-tint{position:absolute;pointer-events:none;border-radius:12px;opacity:0;transition:opacity 220ms ease;background:transparent;left:10%;top:calc(50% - 36vh);width:80%;height:72vh}
+        .active-panel{position:fixed;right:24px;bottom:24px;background:rgba(255,255,255,0.75);backdrop-filter:blur(6px);padding:10px 14px;border-radius:12px;box-shadow:0 6px 18px rgba(16,24,40,0.06);font-weight:600}
+    </style>
+</head>
+<body>
+<main class="page">
+    <section class="search-area">
+        <h1 class="title">Bản đồ thời tiết</h1>
+        <button id="btn-back" class="back-btn">Quay lại</button>
+    </section>
+
+    <section class="result-area card">
+        <div class="map-controls">
+            <button class="layer-btn active" data-layer="clouds">Clouds</button>
+            <button class="layer-btn" data-layer="precip">Precipitation</button>
+            <button class="layer-btn" data-layer="temp">Temperature</button>
+            <button class="layer-btn" data-layer="wind">Wind</button>
+            <button id="btn-locate" class="search-btn">Vị trí hiện tại</button>
+        </div>
+        <div class="map-wrap" style="position:relative">
+            <div id="map"></div>
+            <div id="overlay-tint" class="overlay-tint"></div>
+        </div>
+        <div id="active-panel" class="active-panel hidden"><h4>Active Layers</h4><ul id="active-list"></ul></div>
+    </section>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script th:inline="javascript">
+        /*<![CDATA[*/
+        const OWM_API_KEY = /*[[${owmKey}]]*/ 'REPLACE_ME';
+        /*]]>*/
+    </script>
+    <script src="/js/app.js"></script>
+</main>
+</body>
+</html>
